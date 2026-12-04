@@ -1,0 +1,44 @@
+[
+  {
+    "fuente": "ejecucion_1.log",
+    "sha256_original": "fce74be7a9a4f5641ff51337e6055993953c8db5a15017c568711ae23999687d",
+    "salida": "historico_ejecucion_1.log",
+    "sha256_anonimizado": "69fc514f9b726e67cf8263affb2ad0d2f3ed7a02398e0af28d0719b7c3ad7bbf",
+    "cambio": "Rutas de perfil local redactadas; conversion UTF-16/UTF-8 cuando aplica."
+  },
+  {
+    "fuente": "ejecucion_2.log",
+    "sha256_original": "24f02b49fcdd2b648a88054dfda89dc359c2768ca86206302a00006fc251dd14",
+    "salida": "historico_ejecucion_2.log",
+    "sha256_anonimizado": "3817041a51c4221a53d7295ca0ffa0ae080364ec795f6bd2c3cc0926620db109",
+    "cambio": "Rutas de perfil local redactadas; conversion UTF-16/UTF-8 cuando aplica."
+  },
+  {
+    "fuente": "ejecucion_final_1.log",
+    "sha256_original": "e663302f0369f74ed5902ab439549f4a71c26430955f65b888065b1738741fd0",
+    "salida": "historico_ejecucion_final_1.log",
+    "sha256_anonimizado": "710c6335006f101125ad69413e148add07e965783b687de51219a30da0d36723",
+    "cambio": "Rutas de perfil local redactadas; conversion UTF-16/UTF-8 cuando aplica."
+  },
+  {
+    "fuente": "ejecucion_final_2.log",
+    "sha256_original": "310947cca106e469228e3350ccf6caf09d7ed0ce92fb267fd9a673b8d76e84d6",
+    "salida": "historico_ejecucion_final_2.log",
+    "sha256_anonimizado": "0f2c4821d4ccff9bd164b51825ddbd8290b133e3aee946f97eb4edbbb18ab24d",
+    "cambio": "Rutas de perfil local redactadas; conversion UTF-16/UTF-8 cuando aplica."
+  },
+  {
+    "fuente": "validacion_utf8_1.log",
+    "sha256_original": "86b9f97ac363512377ecef51dfabf03c98ad1ac5286da5e8f782ab1ce85879ad",
+    "salida": "reorganizado_validacion_final_1.log",
+    "sha256_anonimizado": "f5a22c2af4ddce000204d249d7e41d2f9295e1b311519218ea06a2401b319097",
+    "cambio": "Rutas del perfil local redactadas."
+  },
+  {
+    "fuente": "validacion_utf8_2.log",
+    "sha256_original": "d4da16456c72c35c7d777f6bb10394f3d0f5a7edf410b5df29ff1351d838bd80",
+    "salida": "reorganizado_validacion_final_2.log",
+    "sha256_anonimizado": "ee5e347b728b44590238fca7c88ed88a4109d342767ac6d9de73d6fe4c03cbc1",
+    "cambio": "Rutas del perfil local redactadas."
+  }
+]

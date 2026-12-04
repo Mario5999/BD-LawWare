@@ -1,0 +1,438 @@
+Project LawWare_v2_1_trazabilidad {
+  database_type: 'PostgreSQL'
+  Note: 'LawWare v2.1: tablas, tipos, nulabilidad, PK, FK y unicidad no parcial. CHECK, defaults, acciones FK e indices parciales o expresiones: consultar SQL y comparacion de catalogo.'
+}
+
+Table usuario {
+  id_usuario uuid [pk]
+  auth0_id varchar(255) [unique]
+  nombre varchar(150) [not null]
+  correo varchar(320) [not null]
+  estado varchar(24) [not null]
+  fecha_registro timestamptz [not null]
+  fecha_activacion timestamptz
+  fecha_actualizacion timestamptz [not null]
+}
+
+Table rol {
+  id_rol uuid [pk]
+  codigo varchar(60) [not null, unique]
+  nombre varchar(100) [not null, unique]
+  descripcion text [not null]
+  estado varchar(12) [not null]
+}
+
+Table permiso {
+  id_permiso uuid [pk]
+  codigo varchar(80) [not null, unique]
+  nombre varchar(120) [not null]
+  descripcion text [not null]
+  estado varchar(12) [not null]
+}
+
+Table usuario_rol {
+  id_usuario_rol uuid [pk]
+  id_usuario uuid [not null]
+  id_rol uuid [not null]
+  fecha_asignacion timestamptz [not null]
+  fecha_fin timestamptz
+  asignado_por uuid
+  estado varchar(12) [not null]
+}
+
+Table rol_permiso {
+  id_rol uuid [not null]
+  id_permiso uuid [not null]
+  indexes {
+    (id_rol,id_permiso) [pk]
+  }
+}
+
+Table modulo {
+  id_modulo uuid [pk]
+  titulo varchar(180) [not null]
+  descripcion text [not null]
+  nivel varchar(14) [not null]
+  estado varchar(12) [not null]
+  orden integer [not null]
+  fecha_creacion timestamptz [not null]
+  fecha_actualizacion timestamptz [not null]
+  Note: 'Modulo sin creado_por: estructura predefinida (decision pendiente).'
+}
+
+Table leccion {
+  id_leccion uuid [pk]
+  id_modulo uuid [not null]
+  orden integer [not null]
+  estado_general varchar(12) [not null]
+  creado_por uuid [not null]
+  fecha_creacion timestamptz [not null]
+  indexes {
+    (id_modulo,orden) [unique]
+  }
+}
+
+Table leccion_version {
+  id_leccion_version uuid [pk]
+  id_leccion uuid [not null]
+  numero_version int [not null]
+  titulo varchar(180) [not null]
+  contenido text [not null]
+  estado varchar(12) [not null]
+  creado_por uuid [not null]
+  fecha_creacion timestamptz [not null]
+  fecha_publicacion timestamptz
+  indexes {
+    (id_leccion,numero_version) [unique]
+  }
+}
+
+Table avance_leccion {
+  id_usuario uuid [not null]
+  id_leccion_version uuid [not null]
+  estado varchar(16) [not null]
+  fecha_inicio timestamptz
+  fecha_completado timestamptz
+  fecha_actualizacion timestamptz [not null]
+  indexes {
+    (id_usuario,id_leccion_version) [pk]
+  }
+}
+
+Table dilema {
+  id_dilema uuid [pk]
+  id_modulo uuid [not null]
+  estado_general varchar(12) [not null]
+  creado_por uuid [not null]
+  fecha_creacion timestamptz [not null]
+}
+
+Table dilema_version {
+  id_dilema_version uuid [pk]
+  id_dilema uuid [not null]
+  numero_version int [not null]
+  titulo varchar(180) [not null]
+  descripcion text [not null]
+  estado varchar(12) [not null]
+  creado_por uuid [not null]
+  fecha_creacion timestamptz [not null]
+  fecha_publicacion timestamptz
+  indexes {
+    (id_dilema,numero_version) [unique]
+  }
+}
+
+Table personaje {
+  id_personaje uuid [pk]
+  nombre varchar(120) [not null]
+  descripcion text [not null]
+  imagen_referencia text
+  estado varchar(12) [not null]
+}
+
+Table dilema_version_personaje {
+  id_dilema_version uuid [not null]
+  id_personaje uuid [not null]
+  rol_narrativo varchar(120)
+  nombre_snapshot varchar(120) [not null]
+  descripcion_snapshot text [not null]
+  imagen_snapshot text
+  indexes {
+    (id_dilema_version,id_personaje) [pk]
+  }
+}
+
+Table nodo_dilema {
+  id_nodo uuid [pk]
+  id_dilema_version uuid [not null]
+  contenido text [not null]
+  tipo_nodo varchar(12) [not null]
+  es_inicial boolean [not null]
+  es_final boolean [not null]
+  orden_referencia int
+  indexes {
+    (id_nodo,id_dilema_version) [unique]
+  }
+}
+
+Table opcion_decision {
+  id_opcion uuid [pk]
+  id_dilema_version uuid [not null]
+  id_nodo_origen uuid [not null]
+  id_nodo_destino uuid [not null]
+  texto text [not null]
+  orden int [not null]
+  indexes {
+    (id_opcion,id_dilema_version) [unique]
+    (id_nodo_origen,orden) [unique]
+  }
+}
+
+Table sesion_dilema {
+  id_sesion_dilema uuid [pk]
+  id_usuario uuid [not null]
+  id_dilema_version uuid [not null]
+  id_nodo_actual uuid
+  fecha_inicio timestamptz [not null]
+  fecha_fin timestamptz
+  estado varchar(16) [not null]
+  indexes {
+    (id_sesion_dilema,id_dilema_version) [unique]
+  }
+}
+
+Table decision_usuario_dilema {
+  id_decision_usuario uuid [pk]
+  id_sesion_dilema uuid [not null]
+  id_dilema_version uuid [not null]
+  id_opcion uuid [not null]
+  secuencia int [not null]
+  fecha_seleccion timestamptz [not null]
+  indexes {
+    (id_sesion_dilema,secuencia) [unique]
+  }
+}
+
+Table evaluacion {
+  id_evaluacion uuid [pk]
+  id_modulo uuid [not null]
+  estado_general varchar(12) [not null]
+  creado_por uuid [not null]
+  fecha_creacion timestamptz [not null]
+}
+
+Table evaluacion_version {
+  id_evaluacion_version uuid [pk]
+  id_evaluacion uuid [not null]
+  numero_version int [not null]
+  titulo varchar(180) [not null]
+  descripcion text
+  estado varchar(12) [not null]
+  creado_por uuid [not null]
+  fecha_creacion timestamptz [not null]
+  fecha_publicacion timestamptz
+  indexes {
+    (id_evaluacion,numero_version) [unique]
+  }
+}
+
+Table pregunta {
+  id_pregunta uuid [pk]
+  id_evaluacion_version uuid [not null]
+  texto text [not null]
+  tipo_pregunta varchar(20) [not null]
+  puntaje numeric(7,2) [not null]
+  orden int [not null]
+  respuesta_esperada text
+  retroalimentacion_general text
+  indexes {
+    (id_pregunta,id_evaluacion_version) [unique]
+    (id_evaluacion_version,orden) [unique]
+  }
+}
+
+Table opcion_pregunta {
+  id_opcion_pregunta uuid [pk]
+  id_pregunta uuid [not null]
+  texto text [not null]
+  es_correcta boolean [not null]
+  retroalimentacion text
+  orden int [not null]
+  indexes {
+    (id_opcion_pregunta,id_pregunta) [unique]
+    (id_pregunta,orden) [unique]
+  }
+}
+
+Table intento_evaluacion {
+  id_intento uuid [pk]
+  id_usuario uuid [not null]
+  id_evaluacion_version uuid [not null]
+  fecha_inicio timestamptz [not null]
+  fecha_fin timestamptz
+  estado varchar(16) [not null]
+  puntuacion_obtenida numeric(9,2) [not null]
+  indexes {
+    (id_intento,id_evaluacion_version) [unique]
+  }
+}
+
+Table respuesta_intento {
+  id_respuesta uuid [pk]
+  id_intento uuid [not null]
+  id_evaluacion_version uuid [not null]
+  id_pregunta uuid [not null]
+  id_opcion_pregunta uuid
+  respuesta_texto text
+  es_correcta boolean [not null]
+  puntaje_obtenido numeric(7,2) [not null]
+  fecha_respuesta timestamptz [not null]
+  indexes {
+    (id_intento,id_pregunta) [unique]
+  }
+  Note: 'Puntajes calculados por trigger. Version duplicada controladamente para FK compuesta.'
+}
+
+Table aviso_privacidad {
+  id_aviso uuid [pk]
+  version varchar(40) [not null]
+  tipo_aviso varchar(14) [not null]
+  contenido text [not null]
+  hash_contenido char(64) [not null]
+  fecha_publicacion timestamptz
+  fecha_vigencia timestamptz
+  estado varchar(12) [not null]
+  creado_por uuid [not null]
+  indexes {
+    (version,tipo_aviso) [unique]
+  }
+}
+
+Table finalidad_tratamiento {
+  id_finalidad uuid [pk]
+  codigo varchar(80) [not null, unique]
+  nombre varchar(160) [not null]
+  descripcion text [not null]
+  estado varchar(12) [not null]
+}
+
+Table aviso_finalidad {
+  id_aviso uuid [not null]
+  id_finalidad uuid [not null]
+  es_necesaria_servicio boolean [not null]
+  requiere_consentimiento boolean [not null]
+  orden int [not null]
+  indexes {
+    (id_aviso,id_finalidad) [pk]
+    (id_aviso,orden) [unique]
+  }
+}
+
+Table aviso_presentacion {
+  id_presentacion uuid [pk]
+  id_aviso uuid [not null]
+  id_usuario uuid
+  id_sesion_registro uuid [not null, unique]
+  fecha_presentacion timestamptz [not null]
+  direccion_ip inet
+  fecha_redaccion_ip timestamptz
+  user_agent text
+  canal varchar(8) [not null]
+  id_correlacion uuid [not null]
+  hash_token_vinculacion char(64) [not null, unique, note: 'SHA-256 de token aleatorio; no guardar token claro']
+  indexes {
+    (id_presentacion,id_aviso) [unique]
+  }
+  Note: 'Distingue aviso presentado de decisiones de consentimiento. IP con redaccion controlada.'
+}
+
+Table consentimiento {
+  id_consentimiento uuid [pk]
+  id_presentacion uuid [not null]
+  id_aviso uuid [not null]
+  id_usuario uuid
+  tipo_evento varchar(12) [not null]
+  id_evento_origen uuid [note: 'Obligatorio para REVOCACION; referencia DECISION original']
+  mecanismo varchar(30) [not null]
+  id_correlacion uuid [not null]
+  fecha_evento timestamptz [not null]
+  hash_evidencia char(64)
+  indexes {
+    (id_consentimiento,id_aviso) [unique]
+  }
+}
+
+Table consentimiento_finalidad {
+  id_consentimiento uuid [not null]
+  id_aviso uuid [not null]
+  id_finalidad uuid [not null]
+  autorizado boolean [not null]
+  fecha_decision timestamptz [not null]
+  indexes {
+    (id_consentimiento,id_finalidad) [pk]
+  }
+}
+
+Table solicitud_privacidad {
+  id_solicitud uuid [pk]
+  id_usuario uuid [not null]
+  tipo varchar(16) [not null]
+  descripcion text
+  estado varchar(14) [not null]
+  fecha_solicitud timestamptz [not null]
+  fecha_resolucion timestamptz
+  atendido_por uuid
+  observacion_resolucion text
+}
+
+Table auditoria {
+  id_auditoria uuid [pk]
+  id_usuario_actor uuid
+  accion varchar(80) [not null]
+  tipo_entidad varchar(80) [not null]
+  id_objeto uuid
+  fecha_evento timestamptz [not null]
+  resultado varchar(20) [not null]
+  datos_contexto jsonb
+  id_correlacion uuid
+  id_peticion uuid
+  tipo_actor varchar(12) [not null]
+  servicio_origen varchar(80) [not null]
+  rol_sesion_db varchar(80) [not null]
+  id_usuario_afectado uuid
+  estado_anterior varchar(80)
+  estado_nuevo varchar(80)
+  codigo_error varchar(40)
+  version_esquema_evento smallint [not null]
+}
+
+Ref: auditoria.id_usuario_actor > usuario.id_usuario
+Ref: auditoria.id_usuario_afectado > usuario.id_usuario
+Ref: consentimiento.(id_evento_origen,id_aviso) > consentimiento.(id_consentimiento,id_aviso)
+Ref: avance_leccion.id_leccion_version > leccion_version.id_leccion_version
+Ref: avance_leccion.id_usuario > usuario.id_usuario
+Ref: aviso_finalidad.id_aviso > aviso_privacidad.id_aviso
+Ref: aviso_finalidad.id_finalidad > finalidad_tratamiento.id_finalidad
+Ref: aviso_presentacion.id_aviso > aviso_privacidad.id_aviso
+Ref: aviso_presentacion.id_usuario > usuario.id_usuario
+Ref: aviso_privacidad.creado_por > usuario.id_usuario
+Ref: consentimiento.(id_presentacion, id_aviso) > aviso_presentacion.(id_presentacion, id_aviso)
+Ref: consentimiento.id_usuario > usuario.id_usuario
+Ref: consentimiento_finalidad.(id_aviso, id_finalidad) > aviso_finalidad.(id_aviso, id_finalidad)
+Ref: consentimiento_finalidad.(id_consentimiento, id_aviso) > consentimiento.(id_consentimiento, id_aviso)
+Ref: decision_usuario_dilema.(id_opcion, id_dilema_version) > opcion_decision.(id_opcion, id_dilema_version)
+Ref: decision_usuario_dilema.(id_sesion_dilema, id_dilema_version) > sesion_dilema.(id_sesion_dilema, id_dilema_version)
+Ref: dilema.creado_por > usuario.id_usuario
+Ref: dilema.id_modulo > modulo.id_modulo
+Ref: dilema_version.creado_por > usuario.id_usuario
+Ref: dilema_version.id_dilema > dilema.id_dilema
+Ref: dilema_version_personaje.id_dilema_version > dilema_version.id_dilema_version
+Ref: dilema_version_personaje.id_personaje > personaje.id_personaje
+Ref: evaluacion.creado_por > usuario.id_usuario
+Ref: evaluacion.id_modulo > modulo.id_modulo
+Ref: evaluacion_version.creado_por > usuario.id_usuario
+Ref: evaluacion_version.id_evaluacion > evaluacion.id_evaluacion
+Ref: intento_evaluacion.id_evaluacion_version > evaluacion_version.id_evaluacion_version
+Ref: intento_evaluacion.id_usuario > usuario.id_usuario
+Ref: leccion.creado_por > usuario.id_usuario
+Ref: leccion.id_modulo > modulo.id_modulo
+Ref: leccion_version.creado_por > usuario.id_usuario
+Ref: leccion_version.id_leccion > leccion.id_leccion
+Ref: nodo_dilema.id_dilema_version > dilema_version.id_dilema_version
+Ref: opcion_decision.(id_nodo_destino, id_dilema_version) > nodo_dilema.(id_nodo, id_dilema_version)
+Ref: opcion_decision.(id_nodo_origen, id_dilema_version) > nodo_dilema.(id_nodo, id_dilema_version)
+Ref: opcion_pregunta.id_pregunta > pregunta.id_pregunta
+Ref: pregunta.id_evaluacion_version > evaluacion_version.id_evaluacion_version
+Ref: respuesta_intento.(id_intento, id_evaluacion_version) > intento_evaluacion.(id_intento, id_evaluacion_version)
+Ref: respuesta_intento.(id_opcion_pregunta, id_pregunta) > opcion_pregunta.(id_opcion_pregunta, id_pregunta)
+Ref: respuesta_intento.(id_pregunta, id_evaluacion_version) > pregunta.(id_pregunta, id_evaluacion_version)
+Ref: rol_permiso.id_permiso > permiso.id_permiso
+Ref: rol_permiso.id_rol > rol.id_rol
+Ref: sesion_dilema.(id_nodo_actual, id_dilema_version) > nodo_dilema.(id_nodo, id_dilema_version)
+Ref: sesion_dilema.id_dilema_version > dilema_version.id_dilema_version
+Ref: sesion_dilema.id_usuario > usuario.id_usuario
+Ref: solicitud_privacidad.atendido_por > usuario.id_usuario
+Ref: solicitud_privacidad.id_usuario > usuario.id_usuario
+Ref: usuario_rol.asignado_por > usuario.id_usuario
+Ref: usuario_rol.id_rol > rol.id_rol
+Ref: usuario_rol.id_usuario > usuario.id_usuario

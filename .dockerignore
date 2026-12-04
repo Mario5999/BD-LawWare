@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+.pg-local
+_local
+pg-local
+pgdata
+backup
+backups
+__pycache__
+*.log
+docs
+diagrams
+tests
+scripts

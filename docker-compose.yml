@@ -1,0 +1,26 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lawware-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lawware}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lawware_postgres_dev}
+      LAWWARE_MIGRADOR_PASSWORD: ${LAWWARE_MIGRADOR_PASSWORD:-lawware_migrador_dev}
+      LAWWARE_RUNTIME_USER: ${LAWWARE_RUNTIME_USER:-lawware_runtime}
+      LAWWARE_RUNTIME_PASSWORD: ${LAWWARE_RUNTIME_PASSWORD:-lawware_runtime_dev}
+    ports:
+      - "127.0.0.1:${PGPORT:-55439}:5432"
+    volumes:
+      - lawware_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-lawware}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  lawware_pgdata:

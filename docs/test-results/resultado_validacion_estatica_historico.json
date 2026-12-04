@@ -1,0 +1,32 @@
+{
+  "resultado": "APROBADA_REVISION_ESTATICA",
+  "tablas": 31,
+  "columnas_dbml": 223,
+  "referencias_dbml": 50,
+  "columnas_nuevas": 15,
+  "controles": {
+    "modelo_31_tablas": true,
+    "campos_223": true,
+    "fks_dbml_50": true,
+    "sin_relacion_usuario_modulo": true,
+    "origen_revocacion_fk": true,
+    "actor_db_auditoria": true,
+    "token_hash_no_secreto": true,
+    "consentimiento_completo_deferido": true,
+    "hash_evidencia_sha256": true,
+    "revocacion_relacionada": true,
+    "auditoria_nueva_cobertura": true,
+    "sin_insercion_directa_api_auditoria": true,
+    "sin_update_auditoria": true,
+    "control_preflight_existentes": true,
+    "revocar_escritura_directa_consentimiento": true,
+    "consentimiento_tiene_sello_cierre": true,
+    "fuentes_de_logs_fallidos_separadas": true
+  },
+  "limites": [
+    "No se ha ejecutado PostgreSQL ni confirmado que el SQL compile.",
+    "No se han probado roles reales, RLS, concurrencia ni restauracion en Render.",
+    "Requiere BD vacia de evidencia; para bases pobladas hace falta migracion de datos.",
+    "Los fallos y SELECT sensibles deben registrarse en el backend o en plataforma de logs."
+  ]
+}

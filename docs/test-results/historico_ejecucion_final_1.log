@@ -1,0 +1,152 @@
+
+
+INSTALAR baseline_v2/LawWare_v2_00_esquema.sql
+
+INSTALAR baseline_v2/LawWare_v2_01_integridad.sql
+
+INSTALAR baseline_v2/LawWare_v2_02_seguridad_rls.sql
+
+INSTALAR 01_migracion_trazabilidad_auditoria_v2_1.sql
+
+NOTICE:  role "lawware_migrador" has already been granted membership in role "lawware_privacy_service" by role "postgres"
+NOTICE:  role "lawware_migrador" has already been granted membership in role "lawware_app" by role "postgres"
+NOTICE:  role "lawware_migrador" has already been granted membership in role "lawware_admin_service" by role "postgres"
+NOTICE:  role "lawware_migrador" has already been granted membership in role "lawware_editor_service" by role "postgres"
+NOTICE:  role "lawware_test_privacidad" has already been granted membership in role "lawware_privacy_service" by role "postgres"
+
+PROBAR 02_pruebas_adversariales_trazabilidad_v2_1.sql
+              set_config              
+--------------------------------------
+ bb000000-0000-4000-8000-000000000001
+(1 row)
+
+              set_config              
+--------------------------------------
+ aa000000-0000-4000-8000-000000000001
+(1 row)
+
+        set_config         
+---------------------------
+ lawware-integration-tests
+(1 row)
+
+                 fn_sellar_evento_consentimiento                  
+------------------------------------------------------------------
+ bc28e97d0a97ded2bc0009cdee4cbdce132389f5e7587ad650edad55e5654f6a
+(1 row)
+
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:67: NOTICE:  OK P01: aviso -> evento -> finalidades -> hash -> correlacion
+              set_config              
+--------------------------------------
+ 90000000-0000-4000-8000-000000000001
+(1 row)
+
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:82: NOTICE:  OK N01: no se vincula prerregistro con token incorrecto
+              set_config              
+--------------------------------------
+ 90000000-0000-4000-8000-000000000001
+(1 row)
+
+ fn_vincular_prerregistro 
+--------------------------
+ t
+(1 row)
+
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:98: NOTICE:  OK P02: presentacion y evento pertenecen al mismo usuario
+                 fn_sellar_evento_consentimiento                  
+------------------------------------------------------------------
+ dec6b32284a20100e80ebdf7f8d46802367c546ecff89aff93d552a0409e0f01
+(1 row)
+
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:122: NOTICE:  OK P03: revocacion parcial con enlace al evento original
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:141: NOTICE:  OK N02: revocacion duplicada rechazada
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:153: NOTICE:  OK N03: sello historico inmutable
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:164: NOTICE:  OK N04: auditoria append-only
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:172: NOTICE:  OK P04: auditoria correlacionada con 10 eventos
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:185: NOTICE:  OK N05: hash de aviso incorrecto rechazado
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:210: NOTICE:  OK N06: evento incompleto bloqueado
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:227: NOTICE:  OK N07: una decision por presentacion
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:248: NOTICE:  OK N08: no se revoca una finalidad originalmente rechazada
+psql:02_pruebas_adversariales_trazabilidad_v2_1.sql:261: NOTICE:  OK N09: contexto de auditoria limitado por allowlist
+                     resultado                     
+---------------------------------------------------
+ Pruebas v2.1 completadas (sin COMMIT de fixtures)
+(1 row)
+
+
+PROBAR 06_pruebas_roles_runtime.sql
+              set_config              
+--------------------------------------
+ bb000000-0000-4000-8000-000000000001
+(1 row)
+
+              set_config              
+--------------------------------------
+ aa000000-0000-4000-8000-000000000001
+(1 row)
+
+        set_config         
+---------------------------
+ lawware-integration-tests
+(1 row)
+
+                 fn_sellar_evento_consentimiento                  
+------------------------------------------------------------------
+ bbac3638d659914d599e1eddcfea19413fe44b3df38115fcb1ee4a647b51cd7e
+(1 row)
+
+              set_config              
+--------------------------------------
+ 90000000-0000-4000-8000-000000000001
+(1 row)
+
+ fn_vincular_prerregistro 
+--------------------------
+ t
+(1 row)
+
+              set_config              
+--------------------------------------
+ 90000000-0000-4000-8000-000000000002
+(1 row)
+
+psql:06_pruebas_roles_runtime.sql:160: NOTICE:  OK runtime: privacidad, RLS A/B, permisos y contexto
+              set_config              
+--------------------------------------
+ 90000000-0000-4000-8000-000000000001
+(1 row)
+
+psql:06_pruebas_roles_runtime.sql:188: NOTICE:  OK auditoria RBAC, publicacion, retirada y rollback
+
+PROBAR 04_consultas_forenses.sql
+ id_consentimiento | tipo_evento | sellado | sello_coincide 
+-------------------+-------------+---------+----------------
+(0 rows)
+
+
+PROBAR 07_comparar_catalogo.py
+{
+  "tablas": 31,
+  "columnas_sql": 223,
+  "columnas_dbml": 223,
+  "fk_sql": 50,
+  "fk_dbml": 50,
+  "funciones": 30,
+  "triggers": 57,
+  "diferencias": []
+}
+
+PROBAR 08_pruebas_concurrencia.py
+OK vinculacion concurrente: primera transaccion confirmada; segunda espero y fue rechazada
+OK revocacion concurrente: primera transaccion confirmada; segunda espero y fue rechazada
+      rol_sesion_db      | servicio_origen | count 
+-------------------------+-----------------+-------
+ lawware_test_privacidad | race-test       |     5
+(1 row)
+
+
+OK atribucion session_user de login runtime
+OK hashes de decision y revocacion reconstruidos con Python SHA-256
+
+OK: instalacion y pruebas finalizadas para lawware_test_91be96db8a99
+

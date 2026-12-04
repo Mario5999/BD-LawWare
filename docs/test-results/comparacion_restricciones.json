@@ -1,0 +1,1982 @@
+{
+  "columnas_nulabilidad": 286,
+  "pk_sql": 38,
+  "pk_dbml": 38,
+  "indices_unicos_no_parciales_sql": 70,
+  "indices_unicos_dbml": 70,
+  "indices_totales_sql": 105,
+  "indices_no_expresados_en_dbml": [
+    {
+      "tabla": "auditoria",
+      "nombre": "ix_auditoria_actor_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_usuario_actor",
+        "fecha_evento"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_auditoria_actor_fecha ON lawware.auditoria USING btree (id_usuario_actor, fecha_evento DESC)"
+    },
+    {
+      "tabla": "auditoria",
+      "nombre": "ix_auditoria_correlacion_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_correlacion",
+        "fecha_evento"
+      ],
+      "predicate": "(id_correlacion IS NOT NULL)",
+      "expression": null,
+      "definition": "CREATE INDEX ix_auditoria_correlacion_fecha ON lawware.auditoria USING btree (id_correlacion, fecha_evento DESC) WHERE (id_correlacion IS NOT NULL)"
+    },
+    {
+      "tabla": "auditoria",
+      "nombre": "ix_auditoria_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "fecha_evento"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_auditoria_fecha ON lawware.auditoria USING btree (fecha_evento DESC)"
+    },
+    {
+      "tabla": "auditoria",
+      "nombre": "ix_auditoria_usuario_afectado_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_usuario_afectado",
+        "fecha_evento"
+      ],
+      "predicate": "(id_usuario_afectado IS NOT NULL)",
+      "expression": null,
+      "definition": "CREATE INDEX ix_auditoria_usuario_afectado_fecha ON lawware.auditoria USING btree (id_usuario_afectado, fecha_evento DESC) WHERE (id_usuario_afectado IS NOT NULL)"
+    },
+    {
+      "tabla": "avance_leccion",
+      "nombre": "ix_avance_version",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_leccion_version"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_avance_version ON lawware.avance_leccion USING btree (id_leccion_version)"
+    },
+    {
+      "tabla": "aviso_finalidad",
+      "nombre": "ix_aviso_finalidad_finalidad",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_finalidad"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_aviso_finalidad_finalidad ON lawware.aviso_finalidad USING btree (id_finalidad)"
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "nombre": "ix_presentacion_correlacion",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_correlacion"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_presentacion_correlacion ON lawware.aviso_presentacion USING btree (id_correlacion)"
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "nombre": "ix_presentacion_usuario",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_usuario"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_presentacion_usuario ON lawware.aviso_presentacion USING btree (id_usuario)"
+    },
+    {
+      "tabla": "aviso_privacidad",
+      "nombre": "uq_aviso_vigente_tipo",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "tipo_aviso"
+      ],
+      "predicate": "((estado)::text = 'VIGENTE'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_aviso_vigente_tipo ON lawware.aviso_privacidad USING btree (tipo_aviso) WHERE ((estado)::text = 'VIGENTE'::text)"
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "ix_consentimiento_evento_origen",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_evento_origen"
+      ],
+      "predicate": "(id_evento_origen IS NOT NULL)",
+      "expression": null,
+      "definition": "CREATE INDEX ix_consentimiento_evento_origen ON lawware.consentimiento USING btree (id_evento_origen) WHERE (id_evento_origen IS NOT NULL)"
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "ix_consentimiento_usuario_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_usuario",
+        "fecha_evento"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_consentimiento_usuario_fecha ON lawware.consentimiento USING btree (id_usuario, fecha_evento DESC)"
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "uq_consentimiento_decision_por_presentacion",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "id_presentacion"
+      ],
+      "predicate": "((tipo_evento)::text = 'DECISION'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_consentimiento_decision_por_presentacion ON lawware.consentimiento USING btree (id_presentacion) WHERE ((tipo_evento)::text = 'DECISION'::text)"
+    },
+    {
+      "tabla": "consentimiento_finalidad",
+      "nombre": "ix_cf_finalidad",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_finalidad"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_cf_finalidad ON lawware.consentimiento_finalidad USING btree (id_finalidad)"
+    },
+    {
+      "tabla": "decision_usuario_dilema",
+      "nombre": "ix_decision_sesion",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_sesion_dilema"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_decision_sesion ON lawware.decision_usuario_dilema USING btree (id_sesion_dilema)"
+    },
+    {
+      "tabla": "dilema",
+      "nombre": "ix_dilema_modulo",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_modulo"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_dilema_modulo ON lawware.dilema USING btree (id_modulo)"
+    },
+    {
+      "tabla": "dilema_version",
+      "nombre": "uq_dilema_publicada",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "id_dilema"
+      ],
+      "predicate": "((estado)::text = 'PUBLICADA'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_dilema_publicada ON lawware.dilema_version USING btree (id_dilema) WHERE ((estado)::text = 'PUBLICADA'::text)"
+    },
+    {
+      "tabla": "evaluacion",
+      "nombre": "ix_evaluacion_modulo",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_modulo"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_evaluacion_modulo ON lawware.evaluacion USING btree (id_modulo)"
+    },
+    {
+      "tabla": "evaluacion_version",
+      "nombre": "uq_evaluacion_publicada",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "id_evaluacion"
+      ],
+      "predicate": "((estado)::text = 'PUBLICADA'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_evaluacion_publicada ON lawware.evaluacion_version USING btree (id_evaluacion) WHERE ((estado)::text = 'PUBLICADA'::text)"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "ix_evento_aprendizaje_usuario_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_usuario",
+        "ocurrido_en"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_evento_aprendizaje_usuario_fecha ON lawware.evento_aprendizaje USING btree (id_usuario, ocurrido_en DESC)"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "uq_evento_insignia_obtenida",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "id_usuario",
+        "id_insignia"
+      ],
+      "predicate": "((tipo_evento)::text = 'INSIGNIA_OTORGADA'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_evento_insignia_obtenida ON lawware.evento_aprendizaje USING btree (id_usuario, id_insignia) WHERE ((tipo_evento)::text = 'INSIGNIA_OTORGADA'::text)"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "uq_evento_modulo_completado",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "id_usuario",
+        "id_modulo"
+      ],
+      "predicate": "((tipo_evento)::text = 'MODULO_COMPLETADO'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_evento_modulo_completado ON lawware.evento_aprendizaje USING btree (id_usuario, id_modulo) WHERE ((tipo_evento)::text = 'MODULO_COMPLETADO'::text)"
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "nombre": "ix_intento_usuario_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_usuario",
+        "fecha_inicio"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_intento_usuario_fecha ON lawware.intento_evaluacion USING btree (id_usuario, fecha_inicio DESC)"
+    },
+    {
+      "tabla": "leccion",
+      "nombre": "ix_leccion_modulo",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_modulo"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_leccion_modulo ON lawware.leccion USING btree (id_modulo)"
+    },
+    {
+      "tabla": "leccion_version",
+      "nombre": "ix_leccion_version_leccion",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_leccion"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_leccion_version_leccion ON lawware.leccion_version USING btree (id_leccion)"
+    },
+    {
+      "tabla": "leccion_version",
+      "nombre": "uq_leccion_publicada",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "id_leccion"
+      ],
+      "predicate": "((estado)::text = 'PUBLICADA'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_leccion_publicada ON lawware.leccion_version USING btree (id_leccion) WHERE ((estado)::text = 'PUBLICADA'::text)"
+    },
+    {
+      "tabla": "nodo_dilema",
+      "nombre": "ix_nodo_version",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_dilema_version"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_nodo_version ON lawware.nodo_dilema USING btree (id_dilema_version)"
+    },
+    {
+      "tabla": "nodo_dilema",
+      "nombre": "uq_nodo_inicial",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "id_dilema_version"
+      ],
+      "predicate": "es_inicial",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_nodo_inicial ON lawware.nodo_dilema USING btree (id_dilema_version) WHERE es_inicial"
+    },
+    {
+      "tabla": "opcion_decision",
+      "nombre": "ix_opcion_destino",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_nodo_destino",
+        "id_dilema_version"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_opcion_destino ON lawware.opcion_decision USING btree (id_nodo_destino, id_dilema_version)"
+    },
+    {
+      "tabla": "pregunta",
+      "nombre": "ix_pregunta_version",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_evaluacion_version"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_pregunta_version ON lawware.pregunta USING btree (id_evaluacion_version)"
+    },
+    {
+      "tabla": "respuesta_intento",
+      "nombre": "ix_respuesta_intento",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_intento"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_respuesta_intento ON lawware.respuesta_intento USING btree (id_intento)"
+    },
+    {
+      "tabla": "sesion_dilema",
+      "nombre": "ix_sesion_usuario_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_usuario",
+        "fecha_inicio"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_sesion_usuario_fecha ON lawware.sesion_dilema USING btree (id_usuario, fecha_inicio DESC)"
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "nombre": "ix_solicitud_usuario_fecha",
+      "primary": false,
+      "unique": false,
+      "columns": [
+        "id_usuario",
+        "fecha_solicitud"
+      ],
+      "predicate": null,
+      "expression": null,
+      "definition": "CREATE INDEX ix_solicitud_usuario_fecha ON lawware.solicitud_privacidad USING btree (id_usuario, fecha_solicitud DESC)"
+    },
+    {
+      "tabla": "terminos_condiciones_version",
+      "nombre": "uq_terminos_vigentes",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "estado"
+      ],
+      "predicate": "((estado)::text = 'VIGENTE'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_terminos_vigentes ON lawware.terminos_condiciones_version USING btree (estado) WHERE ((estado)::text = 'VIGENTE'::text)"
+    },
+    {
+      "tabla": "usuario",
+      "nombre": "uq_usuario_correo_ci",
+      "primary": false,
+      "unique": true,
+      "columns": [],
+      "predicate": null,
+      "expression": "lower(btrim((correo)::text))",
+      "definition": "CREATE UNIQUE INDEX uq_usuario_correo_ci ON lawware.usuario USING btree (lower(btrim((correo)::text)))"
+    },
+    {
+      "tabla": "usuario_rol",
+      "nombre": "uq_usuario_rol_activo",
+      "primary": false,
+      "unique": true,
+      "columns": [
+        "id_usuario",
+        "id_rol"
+      ],
+      "predicate": "((estado)::text = 'ACTIVO'::text)",
+      "expression": null,
+      "definition": "CREATE UNIQUE INDEX uq_usuario_rol_activo ON lawware.usuario_rol USING btree (id_usuario, id_rol) WHERE ((estado)::text = 'ACTIVO'::text)"
+    }
+  ],
+  "checks_sql_no_expresados_en_dbml": [
+    {
+      "tabla": "aceptacion_aviso_privacidad",
+      "nombre": "aceptacion_aviso_privacidad_mecanismo_check",
+      "tipo": "c",
+      "definicion": "CHECK (((mecanismo)::text = 'CASILLA_EXPLICITA'::text))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aceptacion_terminos_condiciones",
+      "nombre": "aceptacion_terminos_condiciones_mecanismo_check",
+      "tipo": "c",
+      "definicion": "CHECK (((mecanismo)::text = 'CASILLA_EXPLICITA'::text))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "auditoria",
+      "nombre": "auditoria_resultado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((resultado)::text = ANY ((ARRAY['EXITO'::character varying, 'FALLO'::character varying, 'DENEGADO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "auditoria",
+      "nombre": "ck_auditoria_contexto_acotado",
+      "tipo": "c",
+      "definicion": "CHECK (((datos_contexto IS NULL) OR ((jsonb_typeof(datos_contexto) = 'object'::text) AND (octet_length((datos_contexto)::text) <= 4096))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "auditoria",
+      "nombre": "ck_auditoria_tipo_actor",
+      "tipo": "c",
+      "definicion": "CHECK (((tipo_actor)::text = ANY ((ARRAY['USUARIO'::character varying, 'SERVICIO'::character varying, 'SISTEMA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "avance_leccion",
+      "nombre": "avance_leccion_check",
+      "tipo": "c",
+      "definicion": "CHECK (((fecha_completado IS NULL) OR ((fecha_inicio IS NOT NULL) AND (fecha_completado >= fecha_inicio))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "avance_leccion",
+      "nombre": "avance_leccion_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['EN_PROGRESO'::character varying, 'COMPLETADA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "avance_mundo",
+      "nombre": "avance_mundo_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['EN_PROGRESO'::character varying, 'COMPLETADO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aviso_finalidad",
+      "nombre": "aviso_finalidad_orden_check",
+      "tipo": "c",
+      "definicion": "CHECK ((orden > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "nombre": "aviso_presentacion_canal_check",
+      "tipo": "c",
+      "definicion": "CHECK (((canal)::text = ANY ((ARRAY['WEB'::character varying, 'APP'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "nombre": "aviso_presentacion_hash_token_vinculacion_check",
+      "tipo": "c",
+      "definicion": "CHECK ((hash_token_vinculacion ~ '^[0-9a-fA-F]{64}$'::text))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "nombre": "ck_presentacion_ip_redaccion",
+      "tipo": "c",
+      "definicion": "CHECK ((((direccion_ip IS NOT NULL) AND (fecha_redaccion_ip IS NULL)) OR ((direccion_ip IS NULL) AND (fecha_redaccion_ip IS NOT NULL))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aviso_privacidad",
+      "nombre": "aviso_privacidad_check",
+      "tipo": "c",
+      "definicion": "CHECK ((((estado)::text = 'BORRADOR'::text) OR (fecha_publicacion IS NOT NULL)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aviso_privacidad",
+      "nombre": "aviso_privacidad_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['BORRADOR'::character varying, 'VIGENTE'::character varying, 'HISTORICO'::character varying, 'RETIRADO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aviso_privacidad",
+      "nombre": "aviso_privacidad_hash_contenido_check",
+      "tipo": "c",
+      "definicion": "CHECK ((hash_contenido ~ '^[0-9a-fA-F]{64}$'::text))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "aviso_privacidad",
+      "nombre": "aviso_privacidad_tipo_aviso_check",
+      "tipo": "c",
+      "definicion": "CHECK (((tipo_aviso)::text = ANY ((ARRAY['INTEGRAL'::character varying, 'SIMPLIFICADO'::character varying, 'CORTO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "ck_consentimiento_mecanismo_origen",
+      "tipo": "c",
+      "definicion": "CHECK (((((tipo_evento)::text = 'DECISION'::text) AND (id_evento_origen IS NULL) AND ((mecanismo)::text = ANY ((ARRAY['CASILLA_EXPLICITA'::character varying, 'SELECCION_CONFIGURACION'::character varying])::text[]))) OR (((tipo_evento)::text = 'REVOCACION'::text) AND (id_evento_origen IS NOT NULL) AND ((mecanismo)::text = ANY ((ARRAY['PANEL_PRIVACIDAD'::character varying, 'SOLICITUD_AUTENTICADA'::character varying])::text[])))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "consentimiento_hash_evidencia_check",
+      "tipo": "c",
+      "definicion": "CHECK (((hash_evidencia IS NULL) OR (hash_evidencia ~ '^[0-9a-fA-F]{64}$'::text)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "consentimiento_tipo_evento_check",
+      "tipo": "c",
+      "definicion": "CHECK (((tipo_evento)::text = ANY ((ARRAY['DECISION'::character varying, 'REVOCACION'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "decision_usuario_dilema",
+      "nombre": "decision_usuario_dilema_secuencia_check",
+      "tipo": "c",
+      "definicion": "CHECK ((secuencia > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "dilema",
+      "nombre": "dilema_estado_general_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado_general)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "dilema_version",
+      "nombre": "dilema_version_check",
+      "tipo": "c",
+      "definicion": "CHECK (((((estado)::text = 'BORRADOR'::text) AND (fecha_publicacion IS NULL)) OR (((estado)::text <> 'BORRADOR'::text) AND (fecha_publicacion IS NOT NULL))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "dilema_version",
+      "nombre": "dilema_version_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['BORRADOR'::character varying, 'PUBLICADA'::character varying, 'RETIRADA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "dilema_version",
+      "nombre": "dilema_version_numero_version_check",
+      "tipo": "c",
+      "definicion": "CHECK ((numero_version > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "evaluacion",
+      "nombre": "evaluacion_estado_general_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado_general)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "evaluacion_version",
+      "nombre": "evaluacion_version_check",
+      "tipo": "c",
+      "definicion": "CHECK (((((estado)::text = 'BORRADOR'::text) AND (fecha_publicacion IS NULL)) OR (((estado)::text <> 'BORRADOR'::text) AND (fecha_publicacion IS NOT NULL))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "evaluacion_version",
+      "nombre": "evaluacion_version_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['BORRADOR'::character varying, 'PUBLICADA'::character varying, 'RETIRADA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "evaluacion_version",
+      "nombre": "evaluacion_version_numero_version_check",
+      "tipo": "c",
+      "definicion": "CHECK ((numero_version > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "ck_evento_forma",
+      "tipo": "c",
+      "definicion": "CHECK (((((tipo_evento)::text = 'ACTIVIDAD_COMPLETADA'::text) AND (num_nonnulls(id_leccion_version, id_dilema_version, id_evaluacion_version) = 1) AND (id_insignia IS NULL) AND (id_evento_origen IS NULL)) OR (((tipo_evento)::text = 'MODULO_COMPLETADO'::text) AND (id_leccion_version IS NULL) AND (id_dilema_version IS NULL) AND (id_evaluacion_version IS NULL) AND (id_insignia IS NULL) AND (id_evento_origen IS NULL)) OR (((tipo_evento)::text = 'INSIGNIA_OTORGADA'::text) AND (id_leccion_version IS NULL) AND (id_dilema_version IS NULL) AND (id_evaluacion_version IS NULL) AND (id_insignia IS NOT NULL) AND (id_evento_origen IS NOT NULL) AND (xp_otorgado = 0))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "evento_aprendizaje_tipo_evento_check",
+      "tipo": "c",
+      "definicion": "CHECK (((tipo_evento)::text = ANY ((ARRAY['ACTIVIDAD_COMPLETADA'::character varying, 'MODULO_COMPLETADO'::character varying, 'INSIGNIA_OTORGADA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "evento_aprendizaje_xp_otorgado_check",
+      "tipo": "c",
+      "definicion": "CHECK ((xp_otorgado >= 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "finalidad_tratamiento",
+      "nombre": "finalidad_tratamiento_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "insignia",
+      "nombre": "ck_insignia_icono",
+      "tipo": "c",
+      "definicion": "CHECK (((icono_ref IS NULL) OR (btrim(icono_ref) <> ''::text)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "insignia",
+      "nombre": "insignia_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['ACTIVA'::character varying, 'INACTIVA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "nombre": "intento_evaluacion_check",
+      "tipo": "c",
+      "definicion": "CHECK (((fecha_fin IS NULL) OR (fecha_fin >= fecha_inicio)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "nombre": "intento_evaluacion_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['EN_PROGRESO'::character varying, 'FINALIZADO'::character varying, 'CANCELADO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "nombre": "intento_evaluacion_puntuacion_obtenida_check",
+      "tipo": "c",
+      "definicion": "CHECK ((puntuacion_obtenida >= (0)::numeric))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "leccion",
+      "nombre": "leccion_estado_general_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado_general)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "leccion",
+      "nombre": "leccion_orden_check",
+      "tipo": "c",
+      "definicion": "CHECK ((orden > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "leccion_version",
+      "nombre": "ck_leccion_publicacion",
+      "tipo": "c",
+      "definicion": "CHECK (((((estado)::text = 'BORRADOR'::text) AND (fecha_publicacion IS NULL)) OR (((estado)::text <> 'BORRADOR'::text) AND (fecha_publicacion IS NOT NULL))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "leccion_version",
+      "nombre": "leccion_version_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['BORRADOR'::character varying, 'PUBLICADA'::character varying, 'RETIRADA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "leccion_version",
+      "nombre": "leccion_version_numero_version_check",
+      "tipo": "c",
+      "definicion": "CHECK ((numero_version > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "modulo",
+      "nombre": "ck_modulo_audiencia",
+      "tipo": "c",
+      "definicion": "CHECK (((audiencia)::text = ANY ((ARRAY['ESTUDIANTES'::character varying, 'PUBLICO_GENERAL'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "modulo",
+      "nombre": "modulo_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['BORRADOR'::character varying, 'PUBLICADO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "modulo",
+      "nombre": "modulo_nivel_check",
+      "tipo": "c",
+      "definicion": "CHECK (((nivel)::text = ANY ((ARRAY['BASICO'::character varying, 'INTERMEDIO'::character varying, 'AVANZADO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "modulo",
+      "nombre": "modulo_orden_check",
+      "tipo": "c",
+      "definicion": "CHECK ((orden > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "nodo_dilema",
+      "nombre": "ck_nodo_resultado_titulo",
+      "tipo": "c",
+      "definicion": "CHECK (((((tipo_nodo)::text = 'RESULTADO'::text) AND (titulo IS NOT NULL) AND (btrim((titulo)::text) <> ''::text)) OR (((tipo_nodo)::text <> 'RESULTADO'::text) AND (titulo IS NULL))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "nodo_dilema",
+      "nombre": "nodo_dilema_orden_referencia_check",
+      "tipo": "c",
+      "definicion": "CHECK ((orden_referencia > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "nodo_dilema",
+      "nombre": "nodo_dilema_tipo_nodo_check",
+      "tipo": "c",
+      "definicion": "CHECK (((tipo_nodo)::text = ANY ((ARRAY['NARRATIVO'::character varying, 'DECISION'::character varying, 'RESULTADO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "opcion_decision",
+      "nombre": "opcion_decision_orden_check",
+      "tipo": "c",
+      "definicion": "CHECK ((orden > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "opcion_pregunta",
+      "nombre": "opcion_pregunta_orden_check",
+      "tipo": "c",
+      "definicion": "CHECK ((orden > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "perfil_usuario",
+      "nombre": "ck_perfil_foto",
+      "tipo": "c",
+      "definicion": "CHECK (((foto_perfil_ref IS NULL) OR (btrim(foto_perfil_ref) <> ''::text)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "perfil_usuario",
+      "nombre": "ck_perfil_institucion",
+      "tipo": "c",
+      "definicion": "CHECK (((institucion_educativa IS NULL) OR (btrim((institucion_educativa)::text) <> ''::text)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "perfil_usuario",
+      "nombre": "ck_perfil_matricula",
+      "tipo": "c",
+      "definicion": "CHECK (((matricula IS NULL) OR (btrim((matricula)::text) <> ''::text)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "permiso",
+      "nombre": "permiso_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "personaje",
+      "nombre": "personaje_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "pregunta",
+      "nombre": "pregunta_check",
+      "tipo": "c",
+      "definicion": "CHECK ((((tipo_pregunta)::text <> 'COMPLETAR'::text) OR (NULLIF(btrim(respuesta_esperada), ''::text) IS NOT NULL)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "pregunta",
+      "nombre": "pregunta_orden_check",
+      "tipo": "c",
+      "definicion": "CHECK ((orden > 0))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "pregunta",
+      "nombre": "pregunta_puntaje_check",
+      "tipo": "c",
+      "definicion": "CHECK ((puntaje > (0)::numeric))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "pregunta",
+      "nombre": "pregunta_tipo_pregunta_check",
+      "tipo": "c",
+      "definicion": "CHECK (((tipo_pregunta)::text = ANY ((ARRAY['OPCION_MULTIPLE'::character varying, 'COMPLETAR'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "respuesta_intento",
+      "nombre": "respuesta_intento_check",
+      "tipo": "c",
+      "definicion": "CHECK ((((id_opcion_pregunta IS NULL) AND (NULLIF(btrim(respuesta_texto), ''::text) IS NOT NULL)) OR ((id_opcion_pregunta IS NOT NULL) AND (respuesta_texto IS NULL))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "respuesta_intento",
+      "nombre": "respuesta_intento_puntaje_obtenido_check",
+      "tipo": "c",
+      "definicion": "CHECK ((puntaje_obtenido >= (0)::numeric))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "rol",
+      "nombre": "rol_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "sesion_dilema",
+      "nombre": "sesion_dilema_check",
+      "tipo": "c",
+      "definicion": "CHECK (((fecha_fin IS NULL) OR (fecha_fin >= fecha_inicio)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "sesion_dilema",
+      "nombre": "sesion_dilema_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['EN_PROGRESO'::character varying, 'COMPLETADA'::character varying, 'ABANDONADA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "nombre": "solicitud_privacidad_check",
+      "tipo": "c",
+      "definicion": "CHECK (((fecha_resolucion IS NULL) OR (fecha_resolucion >= fecha_solicitud)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "nombre": "solicitud_privacidad_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'EN_REVISION'::character varying, 'RESUELTA'::character varying, 'RECHAZADA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "nombre": "solicitud_privacidad_tipo_check",
+      "tipo": "c",
+      "definicion": "CHECK (((tipo)::text = ANY ((ARRAY['ACCESO'::character varying, 'RECTIFICACION'::character varying, 'CANCELACION'::character varying, 'OPOSICION'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "terminos_condiciones_version",
+      "nombre": "ck_terminos_publicacion",
+      "tipo": "c",
+      "definicion": "CHECK (((((estado)::text = 'BORRADOR'::text) AND (fecha_publicacion IS NULL) AND (fecha_vigencia IS NULL)) OR (((estado)::text <> 'BORRADOR'::text) AND (fecha_publicacion IS NOT NULL) AND (fecha_vigencia IS NOT NULL))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "terminos_condiciones_version",
+      "nombre": "terminos_condiciones_version_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['BORRADOR'::character varying, 'VIGENTE'::character varying, 'RETIRADA'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "usuario",
+      "nombre": "ck_usuario_apellidos",
+      "tipo": "c",
+      "definicion": "CHECK ((btrim((apellidos)::text) <> ''::text))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "usuario",
+      "nombre": "ck_usuario_autenticado",
+      "tipo": "c",
+      "definicion": "CHECK ((((estado)::text <> 'ACTIVO'::text) OR (auth0_id IS NOT NULL)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "usuario",
+      "nombre": "ck_usuario_nombres",
+      "tipo": "c",
+      "definicion": "CHECK ((btrim((nombres)::text) <> ''::text))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "usuario",
+      "nombre": "ck_usuario_tipo",
+      "tipo": "c",
+      "definicion": "CHECK (((tipo_usuario)::text = ANY ((ARRAY['ESTUDIANTE'::character varying, 'MAESTRO'::character varying, 'MAESTRO_TI'::character varying, 'PUBLICO_GENERAL'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "usuario",
+      "nombre": "usuario_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['PENDIENTE_REGISTRO'::character varying, 'ACTIVO'::character varying, 'BLOQUEADO'::character varying, 'INACTIVO'::character varying, 'ANONIMIZADO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "usuario_rol",
+      "nombre": "ck_usuario_rol_estado_fecha",
+      "tipo": "c",
+      "definicion": "CHECK (((((estado)::text = 'ACTIVO'::text) AND (fecha_fin IS NULL)) OR (((estado)::text = 'INACTIVO'::text) AND (fecha_fin IS NOT NULL))))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "usuario_rol",
+      "nombre": "ck_usuario_rol_fechas",
+      "tipo": "c",
+      "definicion": "CHECK (((fecha_fin IS NULL) OR (fecha_fin >= fecha_asignacion)))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    },
+    {
+      "tabla": "usuario_rol",
+      "nombre": "usuario_rol_estado_check",
+      "tipo": "c",
+      "definicion": "CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))",
+      "validada": true,
+      "delete": " ",
+      "update": " "
+    }
+  ],
+  "defaults_sql_no_expresados_en_dbml": [
+    {
+      "tabla": "usuario",
+      "columna": "id_usuario",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "usuario",
+      "columna": "estado",
+      "default": "'PENDIENTE_REGISTRO'::character varying"
+    },
+    {
+      "tabla": "usuario",
+      "columna": "fecha_registro",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "usuario",
+      "columna": "fecha_actualizacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "rol",
+      "columna": "id_rol",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "rol",
+      "columna": "estado",
+      "default": "'ACTIVO'::character varying"
+    },
+    {
+      "tabla": "permiso",
+      "columna": "id_permiso",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "permiso",
+      "columna": "estado",
+      "default": "'ACTIVO'::character varying"
+    },
+    {
+      "tabla": "usuario_rol",
+      "columna": "id_usuario_rol",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "usuario_rol",
+      "columna": "fecha_asignacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "usuario_rol",
+      "columna": "estado",
+      "default": "'ACTIVO'::character varying"
+    },
+    {
+      "tabla": "modulo",
+      "columna": "id_modulo",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "modulo",
+      "columna": "estado",
+      "default": "'BORRADOR'::character varying"
+    },
+    {
+      "tabla": "modulo",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "modulo",
+      "columna": "fecha_actualizacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "leccion",
+      "columna": "id_leccion",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "leccion",
+      "columna": "estado_general",
+      "default": "'ACTIVO'::character varying"
+    },
+    {
+      "tabla": "leccion",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "leccion_version",
+      "columna": "id_leccion_version",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "leccion_version",
+      "columna": "estado",
+      "default": "'BORRADOR'::character varying"
+    },
+    {
+      "tabla": "leccion_version",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "avance_leccion",
+      "columna": "fecha_actualizacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "dilema",
+      "columna": "id_dilema",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "dilema",
+      "columna": "estado_general",
+      "default": "'ACTIVO'::character varying"
+    },
+    {
+      "tabla": "dilema",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "dilema_version",
+      "columna": "id_dilema_version",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "dilema_version",
+      "columna": "estado",
+      "default": "'BORRADOR'::character varying"
+    },
+    {
+      "tabla": "dilema_version",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "personaje",
+      "columna": "id_personaje",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "personaje",
+      "columna": "estado",
+      "default": "'ACTIVO'::character varying"
+    },
+    {
+      "tabla": "nodo_dilema",
+      "columna": "id_nodo",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "nodo_dilema",
+      "columna": "es_inicial",
+      "default": "false"
+    },
+    {
+      "tabla": "nodo_dilema",
+      "columna": "es_final",
+      "default": "false"
+    },
+    {
+      "tabla": "opcion_decision",
+      "columna": "id_opcion",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "sesion_dilema",
+      "columna": "id_sesion_dilema",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "sesion_dilema",
+      "columna": "fecha_inicio",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "sesion_dilema",
+      "columna": "estado",
+      "default": "'EN_PROGRESO'::character varying"
+    },
+    {
+      "tabla": "decision_usuario_dilema",
+      "columna": "id_decision_usuario",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "decision_usuario_dilema",
+      "columna": "fecha_seleccion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "evaluacion",
+      "columna": "id_evaluacion",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "evaluacion",
+      "columna": "estado_general",
+      "default": "'ACTIVO'::character varying"
+    },
+    {
+      "tabla": "evaluacion",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "evaluacion_version",
+      "columna": "id_evaluacion_version",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "evaluacion_version",
+      "columna": "estado",
+      "default": "'BORRADOR'::character varying"
+    },
+    {
+      "tabla": "evaluacion_version",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "pregunta",
+      "columna": "id_pregunta",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "opcion_pregunta",
+      "columna": "id_opcion_pregunta",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "opcion_pregunta",
+      "columna": "es_correcta",
+      "default": "false"
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "columna": "id_intento",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "columna": "fecha_inicio",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "columna": "estado",
+      "default": "'EN_PROGRESO'::character varying"
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "columna": "puntuacion_obtenida",
+      "default": "0"
+    },
+    {
+      "tabla": "respuesta_intento",
+      "columna": "id_respuesta",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "respuesta_intento",
+      "columna": "es_correcta",
+      "default": "false"
+    },
+    {
+      "tabla": "respuesta_intento",
+      "columna": "puntaje_obtenido",
+      "default": "0"
+    },
+    {
+      "tabla": "respuesta_intento",
+      "columna": "fecha_respuesta",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "aviso_privacidad",
+      "columna": "id_aviso",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "aviso_privacidad",
+      "columna": "estado",
+      "default": "'BORRADOR'::character varying"
+    },
+    {
+      "tabla": "finalidad_tratamiento",
+      "columna": "id_finalidad",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "finalidad_tratamiento",
+      "columna": "estado",
+      "default": "'ACTIVO'::character varying"
+    },
+    {
+      "tabla": "aviso_finalidad",
+      "columna": "es_necesaria_servicio",
+      "default": "false"
+    },
+    {
+      "tabla": "aviso_finalidad",
+      "columna": "requiere_consentimiento",
+      "default": "true"
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "columna": "id_presentacion",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "columna": "fecha_presentacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "consentimiento",
+      "columna": "id_consentimiento",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "consentimiento",
+      "columna": "fecha_evento",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "consentimiento_finalidad",
+      "columna": "fecha_decision",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "columna": "id_solicitud",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "columna": "estado",
+      "default": "'PENDIENTE'::character varying"
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "columna": "fecha_solicitud",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "auditoria",
+      "columna": "id_auditoria",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "auditoria",
+      "columna": "fecha_evento",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "columna": "id_correlacion",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "consentimiento",
+      "columna": "id_correlacion",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "auditoria",
+      "columna": "tipo_actor",
+      "default": "'SERVICIO'::character varying"
+    },
+    {
+      "tabla": "auditoria",
+      "columna": "servicio_origen",
+      "default": "'postgresql'::character varying"
+    },
+    {
+      "tabla": "auditoria",
+      "columna": "rol_sesion_db",
+      "default": "SESSION_USER"
+    },
+    {
+      "tabla": "auditoria",
+      "columna": "version_esquema_evento",
+      "default": "1"
+    },
+    {
+      "tabla": "perfil_usuario",
+      "columna": "fecha_actualizacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "terminos_condiciones_version",
+      "columna": "id_terminos_version",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "terminos_condiciones_version",
+      "columna": "estado",
+      "default": "'BORRADOR'::character varying"
+    },
+    {
+      "tabla": "terminos_condiciones_version",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "aceptacion_aviso_privacidad",
+      "columna": "id_aceptacion_aviso",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "aceptacion_aviso_privacidad",
+      "columna": "aceptado_en",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "aceptacion_aviso_privacidad",
+      "columna": "mecanismo",
+      "default": "'CASILLA_EXPLICITA'::character varying"
+    },
+    {
+      "tabla": "aceptacion_terminos_condiciones",
+      "columna": "id_aceptacion_terminos",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "aceptacion_terminos_condiciones",
+      "columna": "aceptado_en",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "aceptacion_terminos_condiciones",
+      "columna": "mecanismo",
+      "default": "'CASILLA_EXPLICITA'::character varying"
+    },
+    {
+      "tabla": "avance_mundo",
+      "columna": "estado",
+      "default": "'EN_PROGRESO'::character varying"
+    },
+    {
+      "tabla": "avance_mundo",
+      "columna": "fecha_actualizacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "insignia",
+      "columna": "id_insignia",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "insignia",
+      "columna": "estado",
+      "default": "'ACTIVA'::character varying"
+    },
+    {
+      "tabla": "insignia",
+      "columna": "fecha_creacion",
+      "default": "clock_timestamp()"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "columna": "id_evento_aprendizaje",
+      "default": "gen_random_uuid()"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "columna": "xp_otorgado",
+      "default": "0"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "columna": "ocurrido_en",
+      "default": "clock_timestamp()"
+    }
+  ],
+  "fk_acciones_no_expresadas_en_dbml": [
+    {
+      "tabla": "aceptacion_aviso_privacidad",
+      "nombre": "aceptacion_aviso_privacidad_id_aviso_fkey",
+      "definicion": "FOREIGN KEY (id_aviso) REFERENCES lawware.aviso_privacidad(id_aviso) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "aceptacion_aviso_privacidad",
+      "nombre": "aceptacion_aviso_privacidad_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "aceptacion_terminos_condiciones",
+      "nombre": "aceptacion_terminos_condiciones_id_terminos_version_fkey",
+      "definicion": "FOREIGN KEY (id_terminos_version) REFERENCES lawware.terminos_condiciones_version(id_terminos_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "aceptacion_terminos_condiciones",
+      "nombre": "aceptacion_terminos_condiciones_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "auditoria",
+      "nombre": "auditoria_id_usuario_actor_fkey",
+      "definicion": "FOREIGN KEY (id_usuario_actor) REFERENCES lawware.usuario(id_usuario) ON DELETE SET NULL"
+    },
+    {
+      "tabla": "auditoria",
+      "nombre": "auditoria_id_usuario_afectado_fkey",
+      "definicion": "FOREIGN KEY (id_usuario_afectado) REFERENCES lawware.usuario(id_usuario) ON DELETE SET NULL"
+    },
+    {
+      "tabla": "avance_leccion",
+      "nombre": "avance_leccion_id_leccion_version_fkey",
+      "definicion": "FOREIGN KEY (id_leccion_version) REFERENCES lawware.leccion_version(id_leccion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "avance_leccion",
+      "nombre": "avance_leccion_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "avance_mundo",
+      "nombre": "avance_mundo_id_modulo_fkey",
+      "definicion": "FOREIGN KEY (id_modulo) REFERENCES lawware.modulo(id_modulo) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "avance_mundo",
+      "nombre": "avance_mundo_id_ultima_leccion_version_fkey",
+      "definicion": "FOREIGN KEY (id_ultima_leccion_version) REFERENCES lawware.leccion_version(id_leccion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "avance_mundo",
+      "nombre": "avance_mundo_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "aviso_finalidad",
+      "nombre": "aviso_finalidad_id_aviso_fkey",
+      "definicion": "FOREIGN KEY (id_aviso) REFERENCES lawware.aviso_privacidad(id_aviso) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "aviso_finalidad",
+      "nombre": "aviso_finalidad_id_finalidad_fkey",
+      "definicion": "FOREIGN KEY (id_finalidad) REFERENCES lawware.finalidad_tratamiento(id_finalidad) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "nombre": "aviso_presentacion_id_aviso_fkey",
+      "definicion": "FOREIGN KEY (id_aviso) REFERENCES lawware.aviso_privacidad(id_aviso) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "aviso_presentacion",
+      "nombre": "aviso_presentacion_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "aviso_privacidad",
+      "nombre": "aviso_privacidad_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "consentimiento_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "fk_consentimiento_aviso_mostrado",
+      "definicion": "FOREIGN KEY (id_presentacion, id_aviso) REFERENCES lawware.aviso_presentacion(id_presentacion, id_aviso) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "consentimiento",
+      "nombre": "fk_consentimiento_evento_origen",
+      "definicion": "FOREIGN KEY (id_evento_origen, id_aviso) REFERENCES lawware.consentimiento(id_consentimiento, id_aviso) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "consentimiento_finalidad",
+      "nombre": "fk_cf_aviso_finalidad",
+      "definicion": "FOREIGN KEY (id_aviso, id_finalidad) REFERENCES lawware.aviso_finalidad(id_aviso, id_finalidad) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "consentimiento_finalidad",
+      "nombre": "fk_cf_consentimiento_aviso",
+      "definicion": "FOREIGN KEY (id_consentimiento, id_aviso) REFERENCES lawware.consentimiento(id_consentimiento, id_aviso) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "decision_usuario_dilema",
+      "nombre": "fk_decision_opcion_version",
+      "definicion": "FOREIGN KEY (id_opcion, id_dilema_version) REFERENCES lawware.opcion_decision(id_opcion, id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "decision_usuario_dilema",
+      "nombre": "fk_decision_sesion_version",
+      "definicion": "FOREIGN KEY (id_sesion_dilema, id_dilema_version) REFERENCES lawware.sesion_dilema(id_sesion_dilema, id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "dilema",
+      "nombre": "dilema_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "dilema",
+      "nombre": "dilema_id_modulo_fkey",
+      "definicion": "FOREIGN KEY (id_modulo) REFERENCES lawware.modulo(id_modulo) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "dilema_version",
+      "nombre": "dilema_version_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "dilema_version",
+      "nombre": "dilema_version_id_dilema_fkey",
+      "definicion": "FOREIGN KEY (id_dilema) REFERENCES lawware.dilema(id_dilema) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "dilema_version",
+      "nombre": "dilema_version_id_leccion_version_fkey",
+      "definicion": "FOREIGN KEY (id_leccion_version) REFERENCES lawware.leccion_version(id_leccion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "dilema_version_personaje",
+      "nombre": "dilema_version_personaje_id_dilema_version_fkey",
+      "definicion": "FOREIGN KEY (id_dilema_version) REFERENCES lawware.dilema_version(id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "dilema_version_personaje",
+      "nombre": "dilema_version_personaje_id_personaje_fkey",
+      "definicion": "FOREIGN KEY (id_personaje) REFERENCES lawware.personaje(id_personaje) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evaluacion",
+      "nombre": "evaluacion_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evaluacion",
+      "nombre": "evaluacion_id_modulo_fkey",
+      "definicion": "FOREIGN KEY (id_modulo) REFERENCES lawware.modulo(id_modulo) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evaluacion_version",
+      "nombre": "evaluacion_version_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evaluacion_version",
+      "nombre": "evaluacion_version_id_evaluacion_fkey",
+      "definicion": "FOREIGN KEY (id_evaluacion) REFERENCES lawware.evaluacion(id_evaluacion) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "evento_aprendizaje_id_dilema_version_fkey",
+      "definicion": "FOREIGN KEY (id_dilema_version) REFERENCES lawware.dilema_version(id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "evento_aprendizaje_id_evaluacion_version_fkey",
+      "definicion": "FOREIGN KEY (id_evaluacion_version) REFERENCES lawware.evaluacion_version(id_evaluacion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "evento_aprendizaje_id_evento_origen_fkey",
+      "definicion": "FOREIGN KEY (id_evento_origen) REFERENCES lawware.evento_aprendizaje(id_evento_aprendizaje) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "evento_aprendizaje_id_leccion_version_fkey",
+      "definicion": "FOREIGN KEY (id_leccion_version) REFERENCES lawware.leccion_version(id_leccion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "evento_aprendizaje_id_modulo_fkey",
+      "definicion": "FOREIGN KEY (id_modulo) REFERENCES lawware.modulo(id_modulo) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "evento_aprendizaje_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "evento_aprendizaje",
+      "nombre": "fk_evento_insignia_modulo",
+      "definicion": "FOREIGN KEY (id_insignia, id_modulo) REFERENCES lawware.insignia(id_insignia, id_modulo) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "insignia",
+      "nombre": "insignia_id_modulo_fkey",
+      "definicion": "FOREIGN KEY (id_modulo) REFERENCES lawware.modulo(id_modulo) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "nombre": "intento_evaluacion_id_evaluacion_version_fkey",
+      "definicion": "FOREIGN KEY (id_evaluacion_version) REFERENCES lawware.evaluacion_version(id_evaluacion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "intento_evaluacion",
+      "nombre": "intento_evaluacion_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "leccion",
+      "nombre": "leccion_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "leccion",
+      "nombre": "leccion_id_modulo_fkey",
+      "definicion": "FOREIGN KEY (id_modulo) REFERENCES lawware.modulo(id_modulo) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "leccion_version",
+      "nombre": "leccion_version_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "leccion_version",
+      "nombre": "leccion_version_id_leccion_fkey",
+      "definicion": "FOREIGN KEY (id_leccion) REFERENCES lawware.leccion(id_leccion) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "modulo",
+      "nombre": "modulo_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "nodo_dilema",
+      "nombre": "nodo_dilema_id_dilema_version_fkey",
+      "definicion": "FOREIGN KEY (id_dilema_version) REFERENCES lawware.dilema_version(id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "opcion_decision",
+      "nombre": "fk_opcion_destino_version",
+      "definicion": "FOREIGN KEY (id_nodo_destino, id_dilema_version) REFERENCES lawware.nodo_dilema(id_nodo, id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "opcion_decision",
+      "nombre": "fk_opcion_origen_version",
+      "definicion": "FOREIGN KEY (id_nodo_origen, id_dilema_version) REFERENCES lawware.nodo_dilema(id_nodo, id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "opcion_pregunta",
+      "nombre": "opcion_pregunta_id_pregunta_fkey",
+      "definicion": "FOREIGN KEY (id_pregunta) REFERENCES lawware.pregunta(id_pregunta) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "perfil_usuario",
+      "nombre": "perfil_usuario_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "pregunta",
+      "nombre": "pregunta_id_evaluacion_version_fkey",
+      "definicion": "FOREIGN KEY (id_evaluacion_version) REFERENCES lawware.evaluacion_version(id_evaluacion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "respuesta_intento",
+      "nombre": "fk_respuesta_intento_version",
+      "definicion": "FOREIGN KEY (id_intento, id_evaluacion_version) REFERENCES lawware.intento_evaluacion(id_intento, id_evaluacion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "respuesta_intento",
+      "nombre": "fk_respuesta_opcion_pregunta",
+      "definicion": "FOREIGN KEY (id_opcion_pregunta, id_pregunta) REFERENCES lawware.opcion_pregunta(id_opcion_pregunta, id_pregunta) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "respuesta_intento",
+      "nombre": "fk_respuesta_pregunta_version",
+      "definicion": "FOREIGN KEY (id_pregunta, id_evaluacion_version) REFERENCES lawware.pregunta(id_pregunta, id_evaluacion_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "rol_permiso",
+      "nombre": "rol_permiso_id_permiso_fkey",
+      "definicion": "FOREIGN KEY (id_permiso) REFERENCES lawware.permiso(id_permiso) ON DELETE CASCADE"
+    },
+    {
+      "tabla": "rol_permiso",
+      "nombre": "rol_permiso_id_rol_fkey",
+      "definicion": "FOREIGN KEY (id_rol) REFERENCES lawware.rol(id_rol) ON DELETE CASCADE"
+    },
+    {
+      "tabla": "sesion_dilema",
+      "nombre": "sesion_dilema_id_dilema_version_fkey",
+      "definicion": "FOREIGN KEY (id_dilema_version) REFERENCES lawware.dilema_version(id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "sesion_dilema",
+      "nombre": "sesion_dilema_id_nodo_actual_id_dilema_version_fkey",
+      "definicion": "FOREIGN KEY (id_nodo_actual, id_dilema_version) REFERENCES lawware.nodo_dilema(id_nodo, id_dilema_version) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "sesion_dilema",
+      "nombre": "sesion_dilema_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "nombre": "solicitud_privacidad_atendido_por_fkey",
+      "definicion": "FOREIGN KEY (atendido_por) REFERENCES lawware.usuario(id_usuario) ON DELETE SET NULL"
+    },
+    {
+      "tabla": "solicitud_privacidad",
+      "nombre": "solicitud_privacidad_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "terminos_condiciones_version",
+      "nombre": "terminos_condiciones_version_creado_por_fkey",
+      "definicion": "FOREIGN KEY (creado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "usuario_rol",
+      "nombre": "usuario_rol_asignado_por_fkey",
+      "definicion": "FOREIGN KEY (asignado_por) REFERENCES lawware.usuario(id_usuario) ON DELETE SET NULL"
+    },
+    {
+      "tabla": "usuario_rol",
+      "nombre": "usuario_rol_id_rol_fkey",
+      "definicion": "FOREIGN KEY (id_rol) REFERENCES lawware.rol(id_rol) ON DELETE RESTRICT"
+    },
+    {
+      "tabla": "usuario_rol",
+      "nombre": "usuario_rol_id_usuario_fkey",
+      "definicion": "FOREIGN KEY (id_usuario) REFERENCES lawware.usuario(id_usuario) ON DELETE RESTRICT"
+    }
+  ],
+  "conteos_constraints_sql": {
+    "n": 226,
+    "f": 69,
+    "u": 31,
+    "c": 78,
+    "p": 38,
+    "t": 5
+  },
+  "diferencias_semantica_declarada": []
+}
